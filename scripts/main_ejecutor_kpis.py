@@ -238,4 +238,3 @@ if __name__ == "__main__":
     except Exception as e:
         print(f"\n\n{ColoresTerminal.FAIL}✗ Error crítico: {e}{ColoresTerminal.ENDC}")
         sys.exit(1)
-
