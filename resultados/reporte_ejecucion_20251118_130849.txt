@@ -1,0 +1,16 @@
+============================================================
+REPORTE FINAL DE EJECUCIÓN DE KPIs
+============================================================
+
+Fecha y hora: 2025-11-18 13:08:49
+Total de scripts: 2
+Exitosos: 2
+Fallidos: 0
+Tiempo total: 8.28 segundos
+
+------------------------------------------------------------
+DETALLE DE EJECUCIONES
+------------------------------------------------------------
+
+1. ✓ EXITOSO | Análisis de Sellers Distintos por Marketplace |   5.94s
+2. ✓ EXITOSO | Análisis de GVM por Marketplace (Gross Merchandise Value) |   1.33s

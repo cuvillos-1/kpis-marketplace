@@ -1,0 +1,25 @@
+============================================================
+RESUMEN: SELLERS DISTINTOS POR MARKETPLACE
+============================================================
+
+Total de marketplaces: 10
+Total de sellers únicos (sumados): 814
+Promedio de sellers por marketplace: 81.40
+
+Marketplace con MÁS sellers: SP (282 sellers)
+Marketplace con MENOS sellers: TP (3 sellers)
+
+============================================================
+DETALLE POR MARKETPLACE
+============================================================
+
+        SP |    282 sellers
+        ML |    223 sellers
+        SH |    122 sellers
+        AZ |     45 sellers
+        WM |     44 sellers
+        TK |     40 sellers
+        WC |     40 sellers
+        AE |      8 sellers
+        TN |      7 sellers
+        TP |      3 sellers
