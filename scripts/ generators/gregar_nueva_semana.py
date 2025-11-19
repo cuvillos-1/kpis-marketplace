@@ -92,19 +92,21 @@ def formatear_fecha(fecha):
 
 def copiar_formato_celda(celda_origen, celda_destino):
     """
-    Copia el formato de una celda a otra (sin copiar el valor).
+    Copia el formato completo de una celda a otra (sin copiar el valor).
 
     Args:
         celda_origen: Celda de origen
         celda_destino: Celda de destino
     """
+    from copy import copy
+
     if celda_origen.has_style:
-        celda_destino.font = celda_origen.font.copy()
-        celda_destino.border = celda_origen.border.copy()
-        celda_destino.fill = celda_origen.fill.copy()
+        celda_destino.font = copy(celda_origen.font)
+        celda_destino.border = copy(celda_origen.border)
+        celda_destino.fill = copy(celda_origen.fill)
         celda_destino.number_format = celda_origen.number_format
-        celda_destino.protection = celda_origen.protection.copy()
-        celda_destino.alignment = celda_origen.alignment.copy()
+        celda_destino.protection = copy(celda_origen.protection)
+        celda_destino.alignment = copy(celda_origen.alignment)
 
 
 def agregar_columna_semana(archivo_plantilla, archivo_salida=None):
@@ -173,11 +175,28 @@ def agregar_columna_semana(archivo_plantilla, archivo_salida=None):
 
     print(f"✓ Encabezados configurados en filas: {filas_semana}")
 
+    # Copiar formato de TODAS las celdas de la columna B a la columna C
+    print("✓ Copiando formato de columna B a columna C...")
+    for fila in range(1, ws.max_row + 1):
+        celda_origen = ws.cell(row=fila, column=2)  # Columna B
+        celda_destino = ws.cell(row=fila, column=columna_nueva)  # Columna C
+
+        # Copiar formato (pero no el valor, excepto para las celdas especiales)
+        copiar_formato_celda(celda_origen, celda_destino)
+
+        # Solo mantener valores para las filas especiales (encabezados y semanas)
+        if fila not in [1] + filas_semana:
+            celda_destino.value = None  # Dejar vacía para llenar después
+
     # Dejar las demás celdas de la columna vacías (para llenar después)
     print("✓ Columna de datos lista para ser llenada")
 
-    # Ajustar ancho de columna
-    ws.column_dimensions[openpyxl.utils.get_column_letter(columna_nueva)].width = 18
+    # Ajustar ancho de columna igual al de la columna B
+    ancho_columna_b = ws.column_dimensions['B'].width
+    letra_columna_nueva = openpyxl.utils.get_column_letter(columna_nueva)
+    ws.column_dimensions[letra_columna_nueva].width = ancho_columna_b if ancho_columna_b else 18
+
+    print(f"✓ Ancho de columna ajustado: {ancho_columna_b if ancho_columna_b else 18}")
 
     # Guardar el archivo
     if archivo_salida is None:
@@ -206,10 +225,9 @@ def main():
     """
     Función principal.
     """
-    # Configuración
-    DIRECTORIO_ACTUAL = Path(__file__).parent
-    ARCHIVO_PLANTILLA = DIRECTORIO_ACTUAL.parent / 'templates' / 'KPIS-3Nov-10Nov.xlsx'
-    DIRECTORIO_OUTPUT = DIRECTORIO_ACTUAL.parent / 'output'
+    ARCHIVO_PLANTILLA = Path(r'C:\Users\cuvil\PycharmProjects\KPIS\templates\KPIS-3Nov-10Nov.xlsx')
+    DIRECTORIO_OUTPUT = Path(r'C:\Users\cuvil\PycharmProjects\KPIS\output')
+    DIRECTORIO_RAIZ = Path(r'C:\Users\cuvil\PycharmProjects\KPIS')
 
     # Crear directorio de salida si no existe
     DIRECTORIO_OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -221,14 +239,18 @@ def main():
     print("\n" + "=" * 80)
     print("📊 SISTEMA DE GENERACIÓN DE REPORTES KPI")
     print("=" * 80)
-    print(f"\n📂 Directorio de trabajo: {DIRECTORIO_ACTUAL.parent}")
+    print(f"\n📂 Directorio de trabajo: {DIRECTORIO_RAIZ}")
     print(f"📄 Plantilla: {ARCHIVO_PLANTILLA.name}")
     print(f"💾 Salida: {DIRECTORIO_OUTPUT}")
 
     # Verificar que existe la plantilla
     if not ARCHIVO_PLANTILLA.exists():
         print(f"\n❌ ERROR: No se encontró la plantilla en {ARCHIVO_PLANTILLA}")
-        print("   Por favor, coloca el archivo KPIS-3Nov-10Nov.xlsx en la carpeta 'templates/'")
+        print(f"   Ruta completa buscada: {ARCHIVO_PLANTILLA.absolute()}")
+        print(f"\n💡 Solución:")
+        print(f"   1. Verifica que el archivo existe en: {DIRECTORIO_RAIZ}/templates/")
+        print(f"   2. El archivo debe llamarse: KPIS-3Nov-10Nov.xlsx")
+        print(f"   3. Verifica que estás ejecutando desde la raíz del proyecto")
         sys.exit(1)
 
     # Agregar columna de semana
